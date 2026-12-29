@@ -262,10 +262,10 @@ export function HeroSection() {
               transition={{ delay: 0.5, duration: 0.6 }}
               className="mx-auto mb-6 max-w-2xl text-lg leading-relaxed text-foreground/80 lg:mx-0"
             >
-              I build the way I ride — pick a direction, commit to the climb,
-              adjust the route when the terrain changes. Fullstack developer
-              working mostly in Angular, React, and Django, currently mapping
-              out CareerLens as my thesis.
+              I enjoy tackling challenges and adapting as I go. I'm a fullstack
+              developer working mostly with Angular, React, and Django, and I
+              recently built CareerLens, a career guidance and matching system,
+              for my thesis.
             </motion.p>
           </motion.div>
 
@@ -345,7 +345,7 @@ export function HeroSection() {
       sm:py-4
     "
             >
-              Send a Signal
+              Contact Me
             </motion.a>
 
             <motion.a

@@ -267,7 +267,7 @@ export function ContactSection() {
       });
 
       if (res.ok) {
-        setStatusMessage("Your message has reached the trail.");
+        setStatusMessage("Your message has been sent.");
         setFormData({
           name: "",
           email: "",
@@ -347,21 +347,20 @@ export function ContactSection() {
             <span className="h-px w-10 bg-[var(--green-accent)]/30" />
 
             <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--green-accent)] font-['Cinzel']">
-              Final waypoint
+              Get in Touch
             </span>
 
             <span className="h-px w-10 bg-[var(--green-accent)]/30" />
           </div>
 
           <h2 className="font-['Cinzel'] text-5xl tracking-tight text-foreground md:text-7xl">
-            The road doesn't
-            <span className="block text-foreground/25">have to end here.</span>
+            Let’s stay
+            <span className="block text-foreground/25">in touch.</span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-foreground/45 md:text-lg">
-            If you've made it this far, perhaps our paths are meant to cross.
-            Have an opportunity, a project, or simply something worth talking
-            about? Send a message.
+            I’d be glad to hear from you. Have an opportunity, a project, or
+            something you’d like to discuss? Send a message.
           </p>
         </motion.div>
 
@@ -494,7 +493,7 @@ export function ContactSection() {
                       />
 
                       <span className="text-[9px] uppercase tracking-[0.25em] text-[var(--green-accent)]">
-                        Send a signal
+                        Send a Message
                       </span>
                     </div>
 

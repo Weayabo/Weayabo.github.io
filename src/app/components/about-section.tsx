@@ -64,19 +64,19 @@ const terrainGroups = [
   },
   {
     name: "Data",
-    description: "The trails connecting everything.",
+    description: "Connecting data across systems.",
     icon: Database,
     items: techStack.filter((tech) => tech.category === "Database"),
   },
   {
     name: "Infrastructure",
-    description: "Keeping the journey moving.",
+    description: "Supporting reliable applications.",
     icon: Cloud,
     items: techStack.filter((tech) => tech.category === "DevOps"),
   },
   {
     name: "Tools",
-    description: "The equipment I carry.",
+    description: "Tools I use in my work.",
     icon: Terminal,
     items: techStack.filter((tech) => tech.category === "Tools"),
   },
@@ -87,7 +87,7 @@ const milestones = [
     number: "01",
     title: "Learn",
     description:
-      "Every unfamiliar technology is another trail worth exploring.",
+      "I keep learning unfamiliar technologies.",
     icon: Compass,
   },
   {
@@ -101,7 +101,7 @@ const milestones = [
     number: "03",
     title: "Adapt",
     description:
-      "The route changes. I adjust, solve the problem, and keep moving.",
+      "When requirements change, I adapt and solve the problem.",
     icon: Mountain,
   },
 ];
@@ -283,21 +283,21 @@ export function AboutSection() {
 
             <span className="flex items-center gap-2 text-[10px] font-medium tracking-[0.3em] text-[var(--green-accent)] uppercase font-['Cinzel']">
               <Map size={12} />
-              Entering the next trail
+              About Me
             </span>
 
             <span className="h-px w-12 bg-[var(--green-accent)]/50" />
           </div>
 
           <h2 className="text-5xl tracking-tight text-foreground md:text-7xl font-['Cinzel']">
-            The Traveler
+            Profile
             <span className="block text-foreground/40">Behind the Code</span>
           </h2>
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-foreground/55 md:text-lg">
-            I like moving toward difficult things. Whether it is a steep climb
-            on a bike or a problem buried somewhere in a codebase, I enjoy
-            figuring out the route forward.
+            I enjoy taking on difficult challenges. Whether I’m cycling or
+            working through a problem in a codebase, I like finding practical
+            solutions.
           </p>
         </motion.div>
 
@@ -327,7 +327,7 @@ export function AboutSection() {
             >
               <div className="mb-5 flex items-center justify-center gap-3 lg:justify-end">
                 <span className="text-[10px] font-medium tracking-[0.3em] text-[var(--green-accent)] uppercase font-['Cinzel']">
-                  The Traveler
+                  Fullstack Developer
                 </span>
 
                 <span className="h-px w-10 bg-[var(--green-accent)]/40" />
@@ -336,7 +336,7 @@ export function AboutSection() {
               <h3 className="text-3xl tracking-tight text-foreground md:text-4xl">
                 I build,
                 <span className="block text-foreground/35">
-                  experiment & explore.
+                  learn & improve.
                 </span>
               </h3>
 
@@ -347,9 +347,9 @@ export function AboutSection() {
                 </p>
 
                 <p>
-                  My path has taken me across frontend interfaces, backend
-                  systems, databases, cloud infrastructure, design, and
-                  AI-powered applications.
+                  My experience includes frontend interfaces, backend systems,
+                  databases, cloud infrastructure, design, and AI-powered
+                  applications.
                 </p>
               </div>
 
@@ -368,7 +368,7 @@ export function AboutSection() {
 
                 <div>
                   <p className="text-[8px] tracking-[0.2em] text-foreground/25 uppercase">
-                    Terrain
+                    Focus
                   </p>
 
                   <p className="mt-1 text-xs text-foreground/65">
@@ -742,16 +742,16 @@ export function AboutSection() {
             className="mb-20 text-center"
           >
             <p className="mb-3 text-[10px] font-medium tracking-[0.3em] text-[var(--green-accent)] uppercase font-['Cinzel']">
-              The route so far
+              Experience so far
             </p>
 
             <h3 className="text-3xl tracking-tight text-foreground md:text-5xl font-['Cinzel']">
-              No fixed destination.
+              Always learning.
             </h3>
 
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-foreground/45 md:text-base">
-              Just a collection of climbs, turns, mistakes, discoveries, and
-              things worth building.
+              I keep learning from challenges, new ideas, and the things I
+              build.
             </p>
           </motion.div>
         </div>
@@ -770,7 +770,7 @@ export function AboutSection() {
             { value: "1+", label: "Year Experience" },
             { value: "5", label: "Projects Completed" },
             { value: "16+", label: "Technologies" },
-            { value: "∞", label: "Routes Ahead" },
+            { value: "∞", label: "More to Learn" },
           ].map((stat, index) => (
             <div
               key={stat.label}
@@ -808,7 +808,7 @@ export function AboutSection() {
                   <Mountain size={17} className="text-[var(--green-accent)]" />
 
                   <span className="text-[10px] font-medium tracking-[0.25em] text-[var(--green-accent)] uppercase font-['Cinzel']">
-                    Technology terrain
+                    Technologies
                   </span>
                 </div>
 
@@ -818,8 +818,7 @@ export function AboutSection() {
               </div>
 
               <p className="max-w-md text-sm leading-7 text-foreground/40">
-                Different terrain calls for different equipment. These are the
-                technologies I have explored across the journey so far.
+                I have worked with these technologies across my projects.
               </p>
             </div>
           </motion.div>
@@ -924,11 +923,11 @@ export function AboutSection() {
           </div>
 
           <p className="text-[10px] font-medium tracking-[0.3em] text-foreground/30 uppercase">
-            The trail continues
+            What's next
           </p>
 
           <p className="mt-3 max-w-md text-sm leading-7 text-foreground/40">
-            There is always another project, another idea, another climb.
+            There is always another project, idea, or challenge to take on.
           </p>
 
           <motion.div

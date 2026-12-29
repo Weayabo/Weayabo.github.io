@@ -210,7 +210,7 @@ function ProjectMeta({ project }: { project: Project }) {
     <div className="grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border/70 py-6 sm:grid-cols-3">
       <div>
         <p className="text-[9px] tracking-[0.2em] text-foreground/25 uppercase">
-          Terrain
+          Category
         </p>
 
         <p className="mt-2 text-xs text-foreground/65">{project.terrain}</p>
@@ -226,7 +226,7 @@ function ProjectMeta({ project }: { project: Project }) {
 
       <div>
         <p className="text-[9px] tracking-[0.2em] text-foreground/25 uppercase">
-          Equipment
+          Technologies
         </p>
 
         <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1">
@@ -321,7 +321,7 @@ function ProjectImage({ project, index }: { project: Project; index: number }) {
             <Map size={11} className="text-[var(--green-bright)]" />
 
             <span className="text-[9px] tracking-[0.18em] text-white/60 uppercase">
-              Expedition {String(index + 1).padStart(2, "0")}
+              Project {String(index + 1).padStart(2, "0")}
             </span>
           </div>
         </div>
@@ -394,7 +394,7 @@ function FeaturedExpedition({
         <div>
           <div className="mb-6 flex items-center gap-3">
             <span className="text-[10px] font-medium tracking-[0.28em] text-[var(--green-accent)] uppercase">
-              Expedition {String(index + 1).padStart(2, "0")}
+              Project {String(index + 1).padStart(2, "0")}
             </span>
 
             <span className="h-px w-10 bg-[var(--green-accent)]/30" />
@@ -491,7 +491,7 @@ function AIExpedition({ project, index }: { project: Project; index: number }) {
             <Sparkles size={11} className="text-[var(--green-bright)]" />
 
             <span className="text-[9px] tracking-[0.18em] text-foreground/60 uppercase">
-              AI terrain
+              AI projects
             </span>
           </div>
         </div>
@@ -501,7 +501,7 @@ function AIExpedition({ project, index }: { project: Project; index: number }) {
             <div className="flex items-start justify-between gap-5">
               <div>
                 <p className="mb-2 text-[9px] tracking-[0.2em] text-[var(--green-accent)] uppercase">
-                  AI Expedition {String(index + 1).padStart(2, "0")}
+                  AI Project {String(index + 1).padStart(2, "0")}
                 </p>
 
                 <h3 className="text-2xl tracking-tight text-foreground md:text-3xl">
@@ -538,7 +538,7 @@ function AIExpedition({ project, index }: { project: Project; index: number }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background"
                 >
-                  Explore
+                  View Project
                   <ArrowUpRight size={13} />
                 </a>
               )}
@@ -656,7 +656,7 @@ export function ProjectsSection() {
 
             <span className="flex items-center gap-2 text-[10px] font-medium tracking-[0.3em] text-[var(--green-accent)] uppercase font-['Cinzel']">
               <Compass size={12} />
-              The expedition log
+              Project portfolio
             </span>
 
             <span className="h-px w-10 bg-[var(--green-accent)]/40" />
@@ -664,12 +664,12 @@ export function ProjectsSection() {
 
           <h2 className="text-5xl tracking-tight text-foreground md:text-7xl font-['Cinzel']">
             The
-            <span className="block text-foreground/30">Expeditions</span>
+            <span className="block text-foreground/30">Projects</span>
           </h2>
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-foreground/50 md:text-lg">
-            Every build is a trail I have taken — from academic systems and
-            software applications to experiments with AI.
+            A selection of my work, from academic systems and software
+            applications to AI projects.
           </p>
         </motion.div>
 
@@ -687,12 +687,12 @@ export function ProjectsSection() {
               />
 
               <span className="text-[10px] tracking-[0.22em] text-foreground/35 uppercase">
-                The main route
+                Featured work
               </span>
             </div>
 
             <span className="text-[9px] tracking-[0.2em] text-foreground/20">
-              FIELD NOTES / 01—03
+              PROJECTS / 01—03
             </span>
           </div>
 
@@ -723,7 +723,7 @@ export function ProjectsSection() {
                       className="lg:ml-auto lg:w-[calc(50%-2.5rem)]"
                     >
                       <p className="mb-3 mt-8 text-[9px] tracking-[0.2em] text-foreground/25 uppercase">
-                        Field documentation
+                        Project screenshots
                       </p>
 
                       <LibrarySystemGallery />
@@ -751,18 +751,18 @@ export function ProjectsSection() {
               <Sparkles size={15} className="text-[var(--green-accent)]" />
 
               <span className="text-[10px] font-medium tracking-[0.28em] text-[var(--green-accent)] uppercase font-['Cinzel']">
-                A different terrain
+                AI Projects
               </span>
             </div>
 
             <h3 className="text-4xl tracking-tight text-foreground md:text-6xl font-['Cinzel']">
               AI & LLM
-              <span className="block text-foreground/30">Expeditions</span>
+              <span className="block text-foreground/30">Projects</span>
             </h3>
 
             <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-foreground/45 md:text-base">
-              A newer part of the trail — exploring practical applications of
-              AI, LLMs, retrieval, and intelligent software development.
+              Projects exploring practical applications of AI, LLMs, retrieval,
+              and intelligent software development.
             </p>
           </motion.div>
 
@@ -802,12 +802,12 @@ export function ProjectsSection() {
             </div>
 
             <p className="text-[10px] font-medium tracking-[0.3em] text-[var(--green-accent)] uppercase font-['Cinzel']">
-              End of the current map, But not the journey.
+              More projects to come.
             </p>
 
             <p className="mt-5 max-w-lg text-sm leading-7 text-foreground/40 md:text-base">
-              There are still plenty of roads I have not taken, problems I have
-              not solved, and things I have not built yet.
+              I’m looking forward to taking on new challenges, solving more
+              problems, and building useful software.
             </p>
 
             <motion.div

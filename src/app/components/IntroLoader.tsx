@@ -144,10 +144,10 @@ export function IntroLoader() {
                   }}
                   className="text-[9px] uppercase tracking-[0.3em] text-[var(--green-accent)]"
                 >
-                  {stage === 0 && "Initializing route"}
-                  {stage === 1 && "Checking waypoints"}
-                  {stage === 2 && "Route ready"}
-                  {stage >= 3 && "Begin the journey"}
+                  {stage === 0 && "Loading portfolio"}
+                  {stage === 1 && "Preparing content"}
+                  {stage === 2 && "Ready"}
+                  {stage >= 3 && "Welcome"}
                 </motion.p>
               </AnimatePresence>
             </div>

@@ -155,19 +155,18 @@ export function Footer() {
 
             <span className="flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.3em] text-[var(--green-accent)]">
               <Compass size={12} strokeWidth={1.3} />
-              End of the trail
+              Thanks for visiting
             </span>
 
             <span className="h-px w-12 bg-[var(--green-accent)]/25" />
           </div>
 
           <h2 className="font-['Cinzel'] text-3xl tracking-tight text-foreground md:text-4xl">
-            Until the next journey.
+            Take care.
           </h2>
 
           <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-foreground/30">
-            Thanks for taking the time to explore my little corner of the
-            internet.
+            Take a look around and feel free to get in touch.
           </p>
         </motion.div>
 
@@ -339,7 +338,7 @@ export function Footer() {
 
             <span className="h-1 w-1 rounded-full bg-[var(--green-accent)]/50" />
 
-            <span>Always exploring</span>
+            <span>Always learning</span>
           </motion.div>
 
           {/* Return to beginning */}

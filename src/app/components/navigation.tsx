@@ -5,11 +5,11 @@ import { MoonPhase } from "./moon-phase";
 import { useIdle } from "@/app/hooks/useIdle";
 
 const navItems = [
-  { label: "TRAILHEAD", href: "#home" },
-  { label: "THE PATH", href: "#about" },
-  { label: "WAYPOINTS", href: "#projects" },
-  { label: "SIDEQUEST", href: "#beyond-coding" },
-  { label: "SIGNAL", href: "#contact" },
+  { label: "HOME", href: "#home" },
+  { label: "ABOUT", href: "#about" },
+  { label: "PROJECTS", href: "#projects" },
+  { label: "BEYOND CODING", href: "#beyond-coding" },
+  { label: "CONTACT", href: "#contact" },
 ];
 
 export function Navigation() {
@@ -128,6 +128,7 @@ export function Navigation() {
                       className="
                         group
                         relative
+                        whitespace-nowrap
                         px-4
                         py-2
                         text-sm
@@ -274,6 +275,7 @@ export function Navigation() {
                   onClick={(e) => handleNavClick(e, item.href)}
                   className="
                     rounded-lg
+                    whitespace-nowrap
                     px-4
                     py-3
                     text-lg

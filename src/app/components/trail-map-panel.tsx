@@ -18,35 +18,35 @@ type TrailNode = {
 const trailNodes: TrailNode[] = [
   {
     id: "home",
-    label: "Trailhead",
+    label: "Home",
     shortLabel: "01",
     x: 20,
     y: 68,
   },
   {
     id: "about",
-    label: "The Path",
+    label: "About",
     shortLabel: "02",
     x: 38,
     y: 20,
   },
   {
     id: "projects",
-    label: "Waypoints",
+    label: "Projects",
     shortLabel: "03",
     x: 55,
     y: 58,
   },
   {
     id: "beyond-coding",
-    label: "Sidequest",
+    label: "Beyond Coding",
     shortLabel: "04",
     x: 72,
     y: 32,
   },
   {
     id: "contact",
-    label: "Signal",
+    label: "Contact",
     shortLabel: "05",
     x: 80,
     y: 68,
@@ -427,7 +427,7 @@ export function TrailMapPanel() {
         </svg>
 
         {/* =======================================================
-            WAYPOINTS
+              SECTIONS
            ======================================================= */}
 
         {trailNodes.map((node, index) => {

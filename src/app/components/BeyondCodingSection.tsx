@@ -26,9 +26,9 @@ const activities: Activity[] = [
   {
     number: "01",
     title: "Cycling",
-    eyebrow: "The road outside",
+    eyebrow: "Cycling",
     description:
-      "When I need to step away from the screen, I get on a bike. There's something about moving through unfamiliar roads that makes it easier to clear my head and reset.",
+      "When I need a break from the screen, I get on my bike. Riding somewhere new helps me clear my head and reset.",
     details: ["Ride", "Explore", "Reset"],
     icon: Bike,
     image: cyclingImage,
@@ -343,7 +343,7 @@ export function BeyondCodingSection() {
 
           <h2 className="text-5xl tracking-tight text-foreground md:text-7xl font-['Cinzel']">
             Another side
-            <span className="block text-foreground/25">of the journey.</span>
+            <span className="block text-foreground/25">outside of work.</span>
           </h2>
 
           <p className="mx-auto mt-7 max-w-xl text-base leading-8 text-foreground/45 md:text-lg">
@@ -386,7 +386,7 @@ export function BeyondCodingSection() {
                 />
 
                 <span className="text-[9px] uppercase tracking-[0.25em] text-foreground/30">
-                  Personal trail
+                  Beyond coding
                 </span>
               </div>
 
@@ -640,7 +640,7 @@ export function BeyondCodingSection() {
             <Footprints size={14} />
 
             <span className="text-[9px] uppercase tracking-[0.25em]">
-              Same curiosity, different roads
+              Curiosity beyond coding
             </span>
           </div>
 
