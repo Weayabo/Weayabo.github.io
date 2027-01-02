@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
   ArrowDown,
   Bike,
@@ -17,6 +17,7 @@ import {
   Layout,
 } from "lucide-react";
 import logo from "@/assets/my-avatar-4.png";
+import logo_back from "@/assets/my-avatar-4-back.png";
 
 const techStack = [
   // Frontend
@@ -47,6 +48,12 @@ const techStack = [
   { name: "Figma", icon: Layout, category: "Tools" },
   { name: "VS Code", icon: Code2, category: "Tools" },
   { name: "Pycharm", icon: Code2, category: "Tools" },
+
+  // AI
+  { name: "ChatGPT", icon: Sparkles, category: "AI" },
+  { name: "Claude AI", icon: Sparkles, category: "AI" },
+  { name: "OpenAI Codex", icon: Sparkles, category: "AI" },
+  { name: "Google Gemini", icon: Sparkles, category: "AI" },
 ];
 
 const terrainGroups = [
@@ -80,6 +87,12 @@ const terrainGroups = [
     icon: Terminal,
     items: techStack.filter((tech) => tech.category === "Tools"),
   },
+  {
+    name: "AI",
+    description: "AI tools for ideas, code, and exploration.",
+    icon: Sparkles,
+    items: techStack.filter((tech) => tech.category === "AI"),
+  },
 ];
 
 const milestones = [
@@ -109,6 +122,8 @@ const milestones = [
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [hasEntered, setHasEntered] = useState(false);
+  const [isPortraitFlipped, setIsPortraitFlipped] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -310,7 +325,7 @@ export function AboutSection() {
 
           <div className="pointer-events-none absolute left-0 right-0 top-1/2 hidden h-px bg-gradient-to-r from-transparent via-[var(--green-accent)]/10 to-transparent lg:block" />
 
-          <div className="grid items-center gap-14 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+          <div className="grid items-center gap-14 lg:grid-cols-[1fr_340px_1fr] lg:gap-10">
             {/* =======================================================
         LEFT — WHO I AM
        ======================================================= */}
@@ -483,17 +498,64 @@ export function AboutSection() {
         "
                 />
 
-                <motion.img
-                  src={logo}
-                  alt="Remus Kinilitan"
-                  className="relative h-full w-full object-contain"
-                  initial={{ scale: 1.08 }}
-                  animate={hasEntered ? { scale: 1 } : {}}
-                  transition={{
-                    duration: 1.4,
-                    ease: "easeOut",
-                  }}
-                />
+                <motion.button
+                  type="button"
+                  aria-label={
+                    isPortraitFlipped
+                      ? "Show the front of Remus Kinilitan's portrait"
+                      : "Show the back of Remus Kinilitan's portrait"
+                  }
+                  aria-pressed={isPortraitFlipped}
+                  onClick={() => setIsPortraitFlipped((flipped) => !flipped)}
+                  whileHover={prefersReducedMotion ? undefined : { scale: 1.015 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                  className="group absolute inset-0 z-10 cursor-pointer select-none rounded-[2rem] text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                  style={{ perspective: 1000, WebkitTapHighlightColor: "transparent" }}
+                >
+                  <motion.span
+                    className="absolute inset-0 block"
+                    style={{ transformStyle: "preserve-3d" }}
+                    animate={{ rotateY: isPortraitFlipped ? 180 : 0 }}
+                    transition={{
+                      rotateY: {
+                        duration: prefersReducedMotion ? 0.15 : 0.8,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    }}
+                  >
+                    <span
+                      className="absolute inset-0 block overflow-hidden rounded-[2rem]"
+                      style={{ backfaceVisibility: "hidden" }}
+                    >
+                      <motion.img
+                        src={logo}
+                        alt=""
+                        draggable={false}
+                        className="h-full w-full object-contain"
+                        initial={{ scale: 1.08 }}
+                        animate={hasEntered ? { scale: 1 } : {}}
+                        transition={{ duration: 1.4, ease: "easeOut" }}
+                      />
+                    </span>
+                    <span
+                      className="absolute inset-0 block overflow-hidden rounded-[2rem]"
+                      style={{
+                        transform: "rotateY(180deg)",
+                        backfaceVisibility: "hidden",
+                      }}
+                    >
+                      <img
+                        src={logo_back}
+                        alt=""
+                        draggable={false}
+                        className="h-full w-full object-contain"
+                      />
+                    </span>
+                  </motion.span>
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-background/75 to-transparent px-3 pb-3 pt-8 text-[9px] tracking-[0.12em] text-foreground/55 uppercase opacity-80 transition-opacity group-hover:opacity-100">
+                    {isPortraitFlipped ? "Click to face forward" : "Click to turn around"}
+                  </span>
+                </motion.button>
 
                 <div
                   className="
@@ -823,7 +885,7 @@ export function AboutSection() {
             </div>
           </motion.div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid auto-rows-auto items-stretch gap-5 md:auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
             {terrainGroups.map((group, groupIndex) => {
               const GroupIcon = group.icon;
 
@@ -836,21 +898,17 @@ export function AboutSection() {
                     delay: 1.3 + groupIndex * 0.1,
                     duration: 0.6,
                   }}
-                  className={`group relative overflow-hidden rounded-2xl border border-border bg-card/30 p-6 backdrop-blur-sm ${
-                    group.name === "Backend"
-                      ? "md:col-span-2 lg:col-span-2"
-                      : ""
-                  }`}
+                  className="group relative h-full min-h-[220px] overflow-hidden rounded-2xl border border-border bg-card/35 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-[var(--green-accent)]/25 md:min-h-[260px] md:p-6"
                 >
                   {/* Background terrain */}
                   <div className="pointer-events-none absolute -right-10 -top-10 opacity-[0.04] transition-opacity duration-500 group-hover:opacity-[0.08]">
                     <GroupIcon size={180} strokeWidth={0.7} />
                   </div>
 
-                  <div className="relative z-10">
+                  <div className="relative z-10 flex h-full min-w-0 flex-col">
                     <div className="mb-6 flex items-start justify-between">
                       <div>
-                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--green-accent)]/20 bg-[var(--green-accent)]/5">
+                        <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--green-accent)]/25 bg-[var(--green-accent)]/[0.06]">
                           <GroupIcon
                             size={18}
                             className="text-[var(--green-accent)]"
@@ -858,21 +916,21 @@ export function AboutSection() {
                           />
                         </div>
 
-                        <h4 className="text-lg font-medium text-foreground">
+                        <h4 className="text-xl font-medium tracking-tight text-foreground">
                           {group.name}
                         </h4>
 
-                        <p className="mt-1 text-xs text-foreground/35">
+                        <p className="mt-1.5 max-w-[15rem] text-xs leading-5 text-foreground/40">
                           {group.description}
                         </p>
                       </div>
 
-                      <span className="text-[9px] tracking-[0.15em] text-foreground/20">
+                      <span className="pt-1 text-[9px] tracking-[0.15em] text-foreground/25">
                         0{groupIndex + 1}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap gap-2 pt-0 md:mt-auto md:pt-6">
                       {group.items.map((tech) => {
                         const TechIcon = tech.icon;
 
@@ -880,14 +938,14 @@ export function AboutSection() {
                           <motion.div
                             key={tech.name}
                             whileHover={{ y: -2 }}
-                            className="flex items-center gap-2 rounded-lg border border-border bg-background/50 px-3 py-2 transition-colors duration-300 hover:border-[var(--green-accent)]/30"
+                            className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border/80 bg-background/65 px-3 py-2 transition-colors duration-300 hover:border-[var(--green-accent)]/30"
                           >
                             <TechIcon
                               size={14}
-                              className="text-foreground/40"
+                              className="shrink-0 text-foreground/45"
                             />
 
-                            <span className="text-xs text-foreground/65">
+                            <span className="truncate text-xs text-foreground/70">
                               {tech.name}
                             </span>
                           </motion.div>
@@ -905,13 +963,12 @@ export function AboutSection() {
             END OF REGION
             ========================================================= */}
 
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0 }}
           animate={hasEntered ? { opacity: 1 } : {}}
           transition={{ delay: 1.8, duration: 1 }}
           className="relative mt-10 flex flex-col items-center text-center"
         >
-          {/* Route continuation */}
           <div className="mb-8 h-24 w-px bg-gradient-to-b from-[var(--green-accent)]/50 to-transparent" />
 
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[var(--green-accent)]/20">
@@ -941,7 +998,7 @@ export function AboutSection() {
           >
             <ArrowDown size={20} className="text-[var(--green-accent)]/50" />
           </motion.div>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

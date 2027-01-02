@@ -161,9 +161,9 @@ export function Footer() {
             <span className="h-px w-12 bg-[var(--green-accent)]/25" />
           </div>
 
-          <h2 className="font-['Cinzel'] text-3xl tracking-tight text-foreground md:text-4xl">
+          {/* <h2 className="font-['Cinzel'] text-3xl tracking-tight text-foreground md:text-4xl">
             Take care.
-          </h2>
+          </h2> */}
 
           <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-foreground/30">
             Take a look around and feel free to get in touch.

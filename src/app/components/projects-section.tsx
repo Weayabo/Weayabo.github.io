@@ -781,7 +781,7 @@ export function ProjectsSection() {
             END OF MAP
             ========================================================== */}
 
-        <div className="relative mt-20">
+        {/* <div className="relative mt-20">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -822,7 +822,7 @@ export function ProjectsSection() {
               <ArrowDown size={20} className="text-[var(--green-accent)]/50" />
             </motion.div>
           </motion.div>
-        </div>
+        </div> */}
       </div>
     </section>
   );
