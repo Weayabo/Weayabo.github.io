@@ -17,7 +17,7 @@ export default function App() {
     <div className="relative min-h-screen bg-background overflow-x-hidden ">
       {/*add if kailangan md:cursor-none */}
       <IntroLoader />
-      <TrailMapPanel/>
+      {/* <TrailMapPanel/> */}
       <MountainAmbient />
       <Navigation />
       <main>
